@@ -1,0 +1,14 @@
+Given a search folder, a destination folder, a search keyword, and a maximum number of recursions.
+
+Find all .nif objects with the search keyword in their names.
+
+For each match:
+use .niftools to import the next object into an empty scene
+rotate all objects 90 degrees on the global x axis
+
+For each material within the object:
+if the material has a "Diffuse BSDF" node:
+add a "Color Attribute" node
+Tie the "Color" output of the new node to the "Color" input of the "Diffuse BSDF" node
+
+Save the object as a new .blend file in the destination folder (do not preserve file structure)
